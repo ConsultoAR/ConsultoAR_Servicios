@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConsultoAR - Inteligencia Territorial Integral</title>
+    <style>
+        /* Estilos generales */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f9f9f9;
+        }
+
+        /* Variables de colores */
+        :root {
+            --primary-dark: #1e3c5c;
+            --primary-medium: #2b5797;
+            --primary-light: #4a7bb5;
+            --accent: #6c9bd2;
+            --light-gray: #f4f7fb;
+            --text-dark: #333;
+            --text-light: #666;
+            --white: #ffffff;
+        }
+
+        /* Navegación */
+        nav {
+            background-color: var(--white);
+            padding: 1rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo h1 {
+            color: var(--primary-dark);
+            font-size: 1.8rem;
+            line-height: 1.2;
+        }
+
+        .logo h1 span {
+            font-size: 1rem;
+            display: block;
+            color: var(--primary-medium);
+            font-weight: normal;
+            letter-spacing: 1px;
+        }
+
+        .menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .menu li a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 500;
+            transition: color 0.3s;
+            font-size: 1.1rem;
+        }
+
+        .menu li a:hover {
+            color: var(--primary-medium);
+        }
+
+        /* Menú hamburguesa para móvil */
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--primary-dark);
+        }
+
+        /* Sección Hero/Inicio */
+        .hero {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://images.unsplash.com/photo-1451187580459-43490279c0fa?ixlib=rb-1.2.1&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            position: relative;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 4rem;
+            background: linear-gradient(to top, var(--light-gray), transparent);
+        }
+
+        .hero-content {
+            max-width: 800px;
+            padding: 2rem;
+            background-color: rgba(30, 60, 92, 0.8);
+            border-radius: 10px;
+            margin: 2rem;
+        }
+
+        .hero-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: var(--primary-medium);
+            color: var(--white);
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            background-color: var(--primary-light);
+        }
+
+        /* Secciones generales */
+        section {
+            padding: 4rem 5%;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: var(--primary-dark);
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--primary-medium);
+            margin: 1rem auto;
+        }
+
+        /* Sección intro (debajo del hero) */
+        .intro {
+            background-color: var(--light-gray);
+            text-align: center;
+            padding: 3rem 5%;
+            font-size: 1.2rem;
+            color: var(--text-dark);
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        /* Tarjetas de servicios */
+        .servicios-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .servicio-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .servicio-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .servicio-card h3 {
+            color: var(--primary-dark);
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            border-bottom: 2px solid var(--primary-light);
+            padding-bottom: 0.5rem;
+        }
+
+        .servicio-card ul {
+            list-style: none;
+        }
+
+        .servicio-card ul li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .servicio-card ul li::before {
+            content: '▹';
+            color: var(--primary-medium);
+            position: absolute;
+            left: 0;
+        }
+
+        /* Enfoque */
+        .enfoque-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.2rem;
+            background-color: var(--white);
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Equipo */
+        .equipo-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            font-size: 1.2rem;
+            background-color: var(--white);
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Contacto */
+        .contacto-content {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+            background-color: var(--white);
+            padding: 3rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .contacto-item {
+            margin: 2rem 0;
+        }
+
+        .contacto-item a {
+            color: var(--primary-medium);
+            text-decoration: none;
+            font-size: 1.2rem;
+            transition: color 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .contacto-item a:hover {
+            color: var(--primary-dark);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--white);
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+
+            .menu {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                gap: 0;
+                margin-top: 1rem;
+            }
+
+            .menu.active {
+                display: flex;
+            }
+
+            .menu li {
+                text-align: center;
+                padding: 0.5rem 0;
+            }
+
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+
+            .hero-content p {
+                font-size: 1rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+
+        /* Estilos adicionales para la imagen tenue (mapa satelital) */
+        .hero {
+            filter: grayscale(30%);
+        }
+    </style>
+</head>
+<body>
+    <!-- Navegación -->
+    <nav>
+        <div class="logo">
+            <h1>ConsultoAR<br><span>Inteligencia Territorial Integral</span></h1>
+        </div>
+        <div class="menu-toggle" onclick="toggleMenu()">☰</div>
+        <ul class="menu" id="menu">
+            <li><a href="#inicio">Inicio</a></li>
+            <li><a href="#servicios">Servicios</a></li>
+            <li><a href="#enfoque">Enfoque</a></li>
+            <li><a href="#equipo">Equipo</a></li>
+            <li><a href="#contacto">Contacto</a></li>
+        </ul>
+    </nav>
+
+    <!-- Sección Inicio con imagen de fondo -->
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h2>Transformamos datos territoriales en información estratégica</h2>
+            <p>para la toma de decisiones</p>
+            <a href="#servicios" class="btn">Conocé nuestros servicios</a>
+        </div>
+    </section>
+
+    <!-- Texto introductorio (debajo de la imagen) -->
+    <div class="intro">
+        <p>ConsultoAR es una consultora interdisciplinaria especializada en análisis territorial, gestión fiscal municipal y planificación estratégica. Integramos datos, normativa y herramientas geoespaciales para brindar soluciones técnicas aplicadas al sector público y privado.</p>
+    </div>
+
+    <!-- Sección Servicios -->
+    <section id="servicios">
+        <h2 class="section-title">Servicios</h2>
+        <div class="servicios-grid">
+            <!-- Gestión Fiscal Municipal -->
+            <div class="servicio-card">
+                <h3>Gestión Fiscal Municipal</h3>
+                <ul>
+                    <li>Evaluación de ordenanzas locales</li>
+                    <li>Determinación de tasas y derechos municipales</li>
+                    <li>Ingresos Brutos según actividad y jurisdicción</li>
+                    <li>Asesoramiento para habilitaciones comerciales</li>
+                    <li>Diagnóstico fiscal territorial</li>
+                </ul>
+            </div>
+
+            <!-- Análisis Territorial y Geointeligencia -->
+            <div class="servicio-card">
+                <h3>Análisis Territorial y Geointeligencia</h3>
+                <ul>
+                    <li>Georreferenciación de datos</li>
+                    <li>Cartografía temática</li>
+                    <li>Modelos estadísticos aplicados</li>
+                    <li>Análisis criminal georreferenciado</li>
+                    <li>Indicadores socioeconómicos</li>
+                </ul>
+            </div>
+
+            <!-- Planificación Estratégica -->
+            <div class="servicio-card">
+                <h3>Planificación Estratégica</h3>
+                <ul>
+                    <li>Diagnósticos territoriales integrales</li>
+                    <li>Ordenamiento ambiental</li>
+                    <li>Evaluación de impacto territorial</li>
+                    <li>Diseño de indicadores estratégicos</li>
+                    <li>Asistencia técnica para políticas públicas</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sección Enfoque -->
+    <section id="enfoque">
+        <h2 class="section-title">Nuestro diferencial</h2>
+        <div class="enfoque-content">
+            <p>Integramos territorio, normativa y análisis estadístico en un mismo enfoque estratégico.<br><br>
+            Nuestro trabajo combina rigurosidad técnica, experiencia en gestión pública y mirada interdisciplinaria.</p><br>
+            <p><strong>Trabajamos con gobiernos locales, organismos públicos, instituciones académicas y empresas privadas.</strong></p>
+        </div>
+    </section>
+
+    <!-- Sección Equipo -->
+    <section id="equipo">
+        <h2 class="section-title">Equipo</h2>
+        <div class="equipo-content">
+            <p>ConsultoAR integra profesionales de geografía, ingeniería ambiental, sistemas, agrimensura, agronomía, contabilidad, sociología y comunicación social.</p><br>
+            <p><em>Más adelante podrás conocer los perfiles individuales de nuestro equipo.</em></p>
+        </div>
+    </section>
+
+    <!-- Sección Contacto -->
+    <section id="contacto">
+        <h2 class="section-title">Contacto</h2>
+        <div class="contacto-content">
+            <div class="contacto-item">
+                <a href="mailto:sig.zagueando@gmail.com">
+                    📧 sig.zagueando@gmail.com
+                </a>
+            </div>
+            <div class="contacto-item">
+                <a href="https://www.linkedin.com/in/consultoar" target="_blank">
+                    🔗 www.linkedin.com/in/consultoar
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2024 ConsultoAR - Inteligencia Territorial Integral. Todos los derechos reservados.</p>
+    </footer>
+
+    <!-- Script para menú móvil -->
+    <script>
+        function toggleMenu() {
+            const menu = document.getElementById('menu');
+            menu.classList.toggle('active');
+        }
+
+        // Cerrar menú al hacer click en un enlace (móvil)
+        document.querySelectorAll('.menu a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.getElementById('menu').classList.remove('active');
+            });
+        });
+
+        // Smooth scroll para los enlaces del menú
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
